@@ -45,15 +45,18 @@ app.add_api_route("/api/index", vercel_handler, methods=["GET", "POST"])
 from api.routes import shopping
 app.include_router(shopping.router, prefix="/api/v1/verdict/shopping", tags=["Shopping"])
 
+# Request body for /evaluate: a product URL (or search query) to analyse.
 class EvaluateRequest(BaseModel):
     search_query: str
 
 
+# Request body for /chat: the user's message plus optional product context.
 class ChatRequest(BaseModel):
     message: str
     context: str = ""
 
 
+# Main endpoint: scrapes the product page and returns the Verdict analysis.
 @app.post("/api/v1/verdict/evaluate")
 async def evaluate(request: EvaluateRequest):
     if not apify_client or not groq_client:
@@ -194,6 +197,7 @@ Product Data:
         return {"error": f"Evaluation failed: {str(e)}"}
 
 
+# Returns a price history series for a product URL and its current price.
 @app.get("/api/v1/verdict/price-history")
 async def price_history(url: str = "", current_price: str = ""):
     if not url:
@@ -232,6 +236,7 @@ async def price_history(url: str = "", current_price: str = ""):
     return {"history": history}
 
 
+# Follow-up chat endpoint for questions about an evaluated product.
 @app.post("/api/v1/verdict/chat")
 async def chat(request: ChatRequest):
     if not groq_client:
