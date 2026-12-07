@@ -1,5 +1,13 @@
 "use client";
 
+/**
+ * PriceChart.tsx
+ *
+ * Six-month price-history area chart for a tracked product. Fetches the
+ * time series from the price-history API route and renders it with recharts,
+ * using the current listed price as a query hint when the backend has one.
+ */
+
 import React, { useEffect, useState } from 'react';
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import { Loader2 } from 'lucide-react';
@@ -15,6 +23,11 @@ interface PriceChartProps {
   price?: string | null;
 }
 
+/**
+ * Renders the loading, error, and empty states inline, then charts the fetched
+ * history with a padded Y domain (10% headroom either side) so the curve never
+ * hugs the chart edges. Prices are formatted as INR in the hover tooltip.
+ */
 export default function PriceChart({ url, price }: PriceChartProps) {
   const [data, setData] = useState<PriceData[]>([]);
   const [loading, setLoading] = useState(true);
