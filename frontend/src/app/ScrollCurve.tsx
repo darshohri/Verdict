@@ -10,6 +10,7 @@ import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-mot
  * the results animation, then uses clean scroll tracking.
  */
 function ScrollCurveInner({ containerRef }: { containerRef: React.RefObject<HTMLDivElement | null> }) {
+  // Track this container's scroll progress against the viewport.
   const { scrollYProgress, scrollY } = useScroll({
     target: containerRef,
     offset: ["start 0.3", "end end"],
@@ -27,8 +28,10 @@ function ScrollCurveInner({ containerRef }: { containerRef: React.RefObject<HTML
     }
   });
 
+  // Path length follows scroll progress, so the curve draws itself as the page moves.
   const pathLength = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
+  // One long bezier that snakes down the page; the three layers below reuse it at different widths.
   const curvePath = [
     "M -80,0",
     "C 100,150 400,250 720,320",
