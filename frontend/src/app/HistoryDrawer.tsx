@@ -32,6 +32,7 @@ interface HistoryDrawerProps {
   onOpenAuth: () => void;
 }
 
+// Slide-over panel listing saved verdicts and searches, with a filter, an export and per-item delete.
 export default function HistoryDrawer({
   isOpen,
   onClose,
@@ -46,6 +47,7 @@ export default function HistoryDrawer({
 
   if (!isOpen) return null;
 
+  // Narrows the list to the active tab: all items, verdicts only, or searches only.
   const filteredHistory = history.filter((item) => {
     if (filter === 'all') return true;
     if (filter === 'verdict') return item.type === 'evaluation';
@@ -53,6 +55,7 @@ export default function HistoryDrawer({
     return true;
   });
 
+  // Renders the coloured BUY / WAIT / AVOID / PASS pill for one history entry.
   const getVerdictBadge = (verdict?: string) => {
     switch (verdict?.toUpperCase()) {
       case 'BUY':
@@ -83,6 +86,7 @@ export default function HistoryDrawer({
     }
   };
 
+  // Builds a markdown report of every saved verdict and downloads it as a file.
   const handleExportReport = () => {
     if (!history.length) return;
     const report = [
