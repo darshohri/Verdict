@@ -2,7 +2,9 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, Star, MessageCircle, ShieldCheck, Tag, Trophy, ArrowRight } from 'lucide-react';
 
+// Renders the shopping results: a summary header, then one card per ranked product group.
 export default function ShoppingResults({ data }: { data: any }) {
+  // Nothing to show until the search returns at least one group.
   if (!data || !data.results || data.results.length === 0) return null;
 
   return (
@@ -19,6 +21,7 @@ export default function ShoppingResults({ data }: { data: any }) {
       </motion.div>
 
       <div className="flex flex-col gap-8">
+        {/* One card per product group, staggered in */}
         {data.results.map((group: any, idx: number) => {
           const isBestOverall = group.badges.includes("Best Overall");
           
@@ -98,6 +101,7 @@ export default function ShoppingResults({ data }: { data: any }) {
                 <div className="w-full md:w-64 shrink-0 flex flex-col gap-3 justify-center md:border-l md:border-zinc-100 md:pl-8">
                   <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">Available At</span>
                   
+                  {/* Store links for this product */}
                   {group.products.map((p: any) => (
                     <a 
                       key={p.id}
