@@ -12,6 +12,7 @@ interface AuthScreenProps {
   onContinueAsGuest?: () => void;
 }
 
+// Inline Google mark used on the sign-in button.
 const GoogleIcon = () => (
   <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
     <path
@@ -33,6 +34,7 @@ const GoogleIcon = () => (
   </svg>
 );
 
+// Sign-in and sign-up screen: email and password on one path, Google popup on the other.
 export default function AuthScreen({ onLogin, onContinueAsGuest }: AuthScreenProps) {
   const [tab, setTab] = useState<'signin' | 'signup'>('signin');
   const [name, setName] = useState('');
@@ -47,6 +49,7 @@ export default function AuthScreen({ onLogin, onContinueAsGuest }: AuthScreenPro
     getFirebaseAuth().catch(() => {});
   }, []);
 
+  // Validates the form, then hands a local profile back to the app.
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -79,6 +82,7 @@ export default function AuthScreen({ onLogin, onContinueAsGuest }: AuthScreenPro
     }, 450);
   };
 
+  // Opens the Google popup and maps the Firebase user onto the app's profile shape.
   const handleGoogleSignIn = async () => {
     setIsGoogleLoading(true);
     setError(null);
